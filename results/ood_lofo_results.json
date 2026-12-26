@@ -1,0 +1,109 @@
+{
+  "lofo_ood": {
+    "RNN_Speech": {
+      "n_test": 300,
+      "target_var": 0.08998904224270046,
+      "zero_shot_mse_mean": 0.1678261549914016,
+      "zero_shot_mse_std": 0.09804489861470345,
+      "zero_shot_rmse_mean": 0.39267561898912823,
+      "zero_shot_rho_mean": 0.16580543762233413,
+      "zero_shot_rho_std": 0.31620685846106894,
+      "zero_shot_tau_mean": 0.11868625509974008,
+      "fewshot10_mse_mean": 0.10015218157563459,
+      "fewshot10_rmse_mean": 0.31621646407870174,
+      "fewshot10_rho_mean": 0.16653562175006142
+    },
+    "CNN_CIFAR10": {
+      "n_test": 300,
+      "target_var": 0.10441603403337721,
+      "zero_shot_mse_mean": 0.5496342018012155,
+      "zero_shot_mse_std": 0.08320991281918134,
+      "zero_shot_rmse_mean": 0.7392749775723626,
+      "zero_shot_rho_mean": -0.1586957955528584,
+      "zero_shot_rho_std": 0.06042382640024675,
+      "zero_shot_tau_mean": -0.10502492716300542,
+      "fewshot10_mse_mean": 0.12589074621487578,
+      "fewshot10_rmse_mean": 0.3537736025436633,
+      "fewshot10_rho_mean": -0.015839608482480977
+    },
+    "Trans_SST2": {
+      "n_test": 200,
+      "target_var": 0.016859214538213194,
+      "zero_shot_mse_mean": 0.18519251045295818,
+      "zero_shot_mse_std": 0.08455196524576629,
+      "zero_shot_rmse_mean": 0.41978605167250277,
+      "zero_shot_rho_mean": 0.3979336214388545,
+      "zero_shot_rho_std": 0.04341923252976314,
+      "zero_shot_tau_mean": 0.29654380111851425,
+      "fewshot10_mse_mean": 0.018350101416637354,
+      "fewshot10_rmse_mean": 0.13462095925303064,
+      "fewshot10_rho_mean": 0.08401375697597262
+    },
+    "Trans_ViT": {
+      "n_test": 200,
+      "target_var": 0.12324886245669667,
+      "zero_shot_mse_mean": 0.12768884080257073,
+      "zero_shot_mse_std": 0.01970802379323337,
+      "zero_shot_rmse_mean": 0.35630118804047534,
+      "zero_shot_rho_mean": 0.3229669717892705,
+      "zero_shot_rho_std": 0.28401278651783124,
+      "zero_shot_tau_mean": 0.25112908701053194,
+      "fewshot10_mse_mean": 0.4139853247642891,
+      "fewshot10_rmse_mean": 0.5676493199811271,
+      "fewshot10_rho_mean": 0.3235362887048348
+    },
+    "MLP_FMNIST": {
+      "n_test": 150,
+      "target_var": 0.0346809312747226,
+      "zero_shot_mse_mean": 0.2583556587415385,
+      "zero_shot_mse_std": 0.07897765575353294,
+      "zero_shot_rmse_mean": 0.5021192171401717,
+      "zero_shot_rho_mean": 0.3792124360179034,
+      "zero_shot_rho_std": 0.0664980603343478,
+      "zero_shot_tau_mean": 0.23472186038806797,
+      "fewshot10_mse_mean": 0.03253771296556695,
+      "fewshot10_rmse_mean": 0.18032450390007018,
+      "fewshot10_rho_mean": 0.3794612373854121
+    }
+  },
+  "joint_multi_family": {
+    "overall": {
+      "mse_mean": 0.001940635925558271,
+      "rmse_mean": 0.043782955683353886,
+      "rho_mean": 0.9775095167295,
+      "rho_std": 0.008661733341357496
+    },
+    "per_family": {
+      "RNN_Speech": {
+        "mse_mean": 0.003256602684465252,
+        "rmse_mean": 0.055267665888444874,
+        "rho_mean": 0.9133200894451629,
+        "rho_std": 0.07786393585182713
+      },
+      "CNN_CIFAR10": {
+        "mse_mean": 0.002095376148407196,
+        "rmse_mean": 0.043821902602735226,
+        "rho_mean": 0.938860962010415,
+        "rho_std": 0.023894413306546316
+      },
+      "Trans_SST2": {
+        "mse_mean": 0.001420597142871058,
+        "rmse_mean": 0.03624516476601231,
+        "rho_mean": 0.9639222587994936,
+        "rho_std": 0.013151084859736194
+      },
+      "Trans_ViT": {
+        "mse_mean": 0.0015734307992695533,
+        "rmse_mean": 0.03861268872144095,
+        "rho_mean": 0.9448355386482629,
+        "rho_std": 0.013393262866183812
+      },
+      "MLP_FMNIST": {
+        "mse_mean": 0.00022044040774358415,
+        "rmse_mean": 0.01395014389828386,
+        "rho_mean": 0.9288157427958001,
+        "rho_std": 0.030562399166485732
+      }
+    }
+  }
+}

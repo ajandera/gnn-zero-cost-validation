@@ -24,3 +24,4 @@ wheels/
 *.egg
 .DS_Store
 *.pdf
+!figures/*.pdf
