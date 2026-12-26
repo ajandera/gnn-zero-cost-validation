@@ -26,7 +26,7 @@ plt.rcParams.update({
 })
 
 
-def plot_scatter_and_ranking(preds, trues, xlabel, ylabel, metric_name, rho, mse, out_scatter, out_rank):
+def plot_scatter_and_ranking(preds, trues, xlabel, ylabel, metric_name, rho, mse, out_scatter, out_rank, rank_legend_loc="lower right"):
     preds = np.asarray(preds, dtype=np.float64)
     trues = np.asarray(trues, dtype=np.float64)
     lo = min(preds.min(), trues.min()) - 0.03
@@ -56,7 +56,7 @@ def plot_scatter_and_ranking(preds, trues, xlabel, ylabel, metric_name, rho, mse
     ax.set_ylabel(metric_name)
     ax.set_xlim(1, len(trues))
     ax.grid(True, linestyle="--", alpha=0.4)
-    ax.legend(loc="lower right", frameon=True)
+    ax.legend(loc=rank_legend_loc, frameon=True)
     fig.savefig(out_rank)
     plt.close(fig)
 
@@ -199,6 +199,7 @@ def main():
             rho, mse,
             os.path.join(args.figures_dir, "fig_rnn_scatter.pdf"),
             os.path.join(args.figures_dir, "fig_rnn_ranking.pdf"),
+            rank_legend_loc="upper left",
         )
         plot_attribution_heatmap(
             d["attribution"], "Gradient-Input Attribution Heatmap (RNN SpeechCommands)",
