@@ -94,7 +94,7 @@ def load_speechcommands_tensors(data_dir, cache_path, max_train=24000, max_test=
     mel_tf = torchaudio.transforms.MelSpectrogram(sample_rate=16000, n_fft=512, hop_length=512, n_mels=64)
 
     def extract_split(subset, max_n, label_to_idx=None):
-        ds = torchaudio.datasets.SPEECHCOMMANDS(root=data_dir, subset=subset, download=False)
+        ds = torchaudio.datasets.SPEECHCOMMANDS(root=data_dir, subset=subset, download=True)
         if label_to_idx is None:
             labels = sorted(list(set(ds.get_metadata(i)[2] for i in range(len(ds)))))
             label_to_idx = {l: idx for idx, l in enumerate(labels)}

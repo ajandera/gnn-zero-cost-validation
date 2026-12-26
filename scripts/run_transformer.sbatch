@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=ssgine-trans
-#SBATCH --account=perun26011485
-#SBATCH --qos=perun26011485
+#SBATCH --account=<YOUR_SLURM_ACCOUNT>
+#SBATCH --qos=<YOUR_SLURM_ACCOUNT>
 #SBATCH --partition=gpu_short
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
@@ -12,8 +12,8 @@
 #SBATCH --output=logs/%x-%j.log
 
 set -euo pipefail
-cd /mnt/scratch/aljake626/ss_gine_review
+cd ${SLURM_SUBMIT_DIR:-$PWD}
 export HF_HOME="$PWD/data/hf_cache"
 export OMP_NUM_THREADS=8
 nvidia-smi
-.venv/bin/python -u exp_transformer_and_ood.py --n_variants 200
+python -u scripts/exp_transformer_and_ood.py --n_variants 200

@@ -461,8 +461,8 @@ class PureMLP(nn.Module):
 def run_mlp_and_lofo_ood(data_dir, results_root, seeds, device, out_dir):
     print(f"\n{'='*78}\n[OOD] BUILDING UNSEEN PURE MLP FAMILY (Fashion-MNIST) & LOFO OOD STUDY\n{'='*78}")
     tf = T.Compose([T.ToTensor(), T.Normalize((0.2860,), (0.3530,))])
-    tr_ds = torchvision.datasets.FashionMNIST(root=data_dir, train=True, download=False, transform=tf)
-    te_ds = torchvision.datasets.FashionMNIST(root=data_dir, train=False, download=False, transform=tf)
+    tr_ds = torchvision.datasets.FashionMNIST(root=data_dir, train=True, download=True, transform=tf)
+    te_ds = torchvision.datasets.FashionMNIST(root=data_dir, train=False, download=True, transform=tf)
     tr_loader = torch.utils.data.DataLoader(tr_ds, batch_size=256, shuffle=True, num_workers=2)
     te_loader = torch.utils.data.DataLoader(te_ds, batch_size=512, shuffle=False, num_workers=2)
 
@@ -521,9 +521,14 @@ def run_mlp_and_lofo_ood(data_dir, results_root, seeds, device, out_dir):
         "Transformer (SST-2)": os.path.join(out_dir, "graphs_transformer_sst2.pt"),
         "Transformer (ViT-CIFAR10)": os.path.join(out_dir, "graphs_transformer_vit.pt"),
     }
+    from torch_geometric.data import Data
+    def _clean_graph(g):
+        return Data(x=g.x, edge_index=g.edge_index, edge_attr=g.edge_attr, spec_feats=g.spec_feats, y=g.y)
+
+    families["MLP (Fashion-MNIST)"] = [_clean_graph(g) for g in families["MLP (Fashion-MNIST)"]]
     for fname, fpath in candidate_paths.items():
         if os.path.exists(fpath):
-            families[fname] = torch.load(fpath, weights_only=False)
+            families[fname] = [_clean_graph(g) for g in torch.load(fpath, weights_only=False)]
             print(f"  Loaded {len(families[fname])} real graphs for {fname}")
 
     # Run Leave-One-Family-Out OOD + Joint In-Distribution Multi-Family Evaluation (3 seeds)
